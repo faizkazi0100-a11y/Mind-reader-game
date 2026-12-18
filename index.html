@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mind Reader learns Rock-Paper-Scissors patterns and explains every prediction.">
+  <title>Mind Reader | Learn Your Moves</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>MIND<span class="brand-light">READER</span></span></a>
+      <div class="top-actions"><span class="live-dot"></span><span class="top-label">LEARNING LAB</span></div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">HUMAN PATTERNS · MACHINE LEARNING</p>
+      <h1>Can You <span>beat</span><br> me?</h1>
+      <p class="hero-copy">Play a few rounds. I'll study your patterns, explain my guesses, and try to beat you.</p>
+    </section>
+
+    <section class="control-panel panel">
+      <div class="control-block">
+        <label for="modeSelect">COMPUTER MODE</label>
+        <select id="modeSelect">
+          <option value="learning">Learning mode</option>
+          <option value="random">Random mode</option>
+        </select>
+      </div>
+      <div class="control-block">
+        <label for="ruleSelect">PREDICTION RULE</label>
+        <select id="ruleSelect">
+          <option value="transition">After your last move</option>
+          <option value="frequency">Your most common move</option>
+        </select>
+      </div>
+      <div class="control-block participant-block">
+        <label for="participantId">PLAYER / PARTICIPANT ID</label>
+        <input id="participantId" type="text" maxlength="24" placeholder="e.g. P01">
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="game-main panel">
+        <div class="section-heading"><div><p class="eyebrow">YOUR TURN</p><h2>Make your move</h2></div><span class="round-pill">ROUND <b id="roundNumber">1</b></span></div>
+        <p class="muted">The AI is rolling its hidden move. Make your choice to reveal what it locked in.</p>
+        <div class="ai-preview is-rolling" id="aiPreview" aria-live="polite">
+          <div class="ai-preview-orbit"><div class="ai-preview-icon" id="aiPreviewIcon">✊</div></div>
+          <div class="ai-preview-copy">
+            <span class="mini-label" id="aiPreviewLabel">MYSTERY AI PICK</span>
+            <strong id="aiPreviewMove">ROLLING…</strong>
+            <span class="ai-preview-note" id="aiPreviewNote">Choose your move to reveal the AI</span>
+          </div>
+          <span class="ai-preview-tag" id="aiPreviewTag">🎲 ROLLING</span>
+        </div>
+        <div class="choice-grid">
+          <button class="choice-btn" data-move="rock"><span class="choice-emoji">✊</span><span>Rock</span></button>
+          <button class="choice-btn" data-move="paper"><span class="choice-emoji">✋</span><span>Paper</span></button>
+          <button class="choice-btn" data-move="scissors"><span class="choice-emoji">✌️</span><span>Scissors</span></button>
+        </div>
+        <div class="result-box" id="resultBox" aria-live="polite">
+          <span class="result-icon">◎</span><div><strong id="resultTitle">Ready when you are</strong><p id="resultText">Your first round starts with a fair random computer move.</p></div>
+        </div>
+        <div class="moves-reveal">
+          <div><span class="mini-label">YOUR MOVE</span><strong id="yourMove">—</strong></div>
+          <div class="versus">VS</div>
+          <div><span class="mini-label">COMPUTER MOVE · LAST ROUND</span><strong id="computerMove">—</strong></div>
+        </div>
+        <div class="lock-note"><span class="lock-icon">🔒</span><span id="lockStatus">Computer move selected before your click.</span></div>
+      </div>
+
+      <aside class="stats-column">
+        <div class="panel score-panel">
+          <p class="eyebrow">LIVE SCORE</p>
+          <div class="score-grid">
+            <div><strong id="playerScore">0</strong><span>YOU</span></div>
+            <div><strong id="drawScore">0</strong><span>DRAWS</span></div>
+            <div><strong id="computerScore">0</strong><span>AI</span></div>
+          </div>
+          <div class="winrate-head"><span>COMPUTER WIN RATE</span><strong id="winRate">0%</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="winRateBar"></div></div>
+          <p class="tiny-note">Computer wins ÷ completed rounds (draws included).</p>
+        </div>
+        <div class="panel brain-panel">
+          <p class="eyebrow">HOW I GUESSED</p>
+          <div class="brain-symbol">◉</div>
+          <p id="explanation">I need a few moves before I can spot a pattern. For now, I choose randomly.</p>
+          <div class="prediction-chip" id="predictionChip">PREDICTION: WAITING FOR DATA</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel history-panel">
+        <div class="section-heading"><div><p class="eyebrow">YOUR DATA</p><h2>Move history</h2></div><span class="count-pill" id="historyCount">0 moves</span></div>
+        <div class="history-list" id="historyList"><p class="empty-state">Your moves will appear here after the first round.</p></div>
+      </div>
+      <div class="panel experiment-panel">
+        <p class="eyebrow">EXPERIMENT TOOLKIT</p><h2>Collect real results</h2>
+        <p class="muted small">Use the same participant ID for their learning and random sessions. Aim for 30 rounds in each mode.</p>
+        <div class="experiment-stats"><div><strong id="learningRounds">0</strong><span>LEARNING ROUNDS</span></div><div><strong id="randomRounds">0</strong><span>RANDOM ROUNDS</span></div></div>
+        <div class="tool-buttons"><button class="secondary-btn" id="exportBtn">↓ Export results CSV</button><button class="secondary-btn" id="resetBtn">↻ New player / reset</button></div>
+        <p class="tiny-note">Export your data regularly. This browser stores the current session on this device.</p>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <p class="eyebrow">THE FAIR-PLAY PROMISE</p><h2>How the learning works</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><strong>Predict first</strong><p>The computer uses only earlier rounds to lock a move.</p></div>
+        <div class="step"><b>02</b><strong>You choose</strong><p>Your click is compared with the move already selected.</p></div>
+        <div class="step"><b>03</b><strong>Learn afterward</strong><p>Your move is saved and the pattern counts are updated.</p></div>
+      </div>
+    </section>
+    <footer><span>MIND READER</span><span>Learning from data, one move at a time.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
